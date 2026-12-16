@@ -41,7 +41,7 @@ export const CaseStudy = () => {
       <button
         type="button"
         onClick={goBack}
-        aria-label="Back to all work"
+        aria-label="Back home"
         className="group inline-flex items-center size-11 text-title text-text-2 hover:text-text-1 transition-colors cursor-pointer"
       >
         <span className="nudge nudge-left" aria-hidden="true">←</span>
@@ -108,7 +108,7 @@ export const CaseStudy = () => {
             onClick={goBack}
             className="group text-title md:text-heading tracking-[-0.02em] text-text-1 hover:text-text-2 transition-colors cursor-pointer"
           >
-            Back to all work <span className="nudge nudge-right">→</span>
+            Take me back <span className="nudge nudge-right">→</span>
           </button>
         )}
       </nav>
