@@ -21,7 +21,7 @@ const usePrefersReducedMotion = () => {
 
 const Caption = ({ children }) =>
   children ? (
-    <figcaption className="mt-3 font-mono text-[.74rem] text-text-3">{children}</figcaption>
+    <figcaption className="mt-2 text-small text-text-3">{children}</figcaption>
   ) : null;
 
 // One image or video. Short `loop` clips (former GIFs) play silently on a
@@ -29,7 +29,7 @@ const Caption = ({ children }) =>
 const Media = ({ item, className = "" }) => {
   const reduced = usePrefersReducedMotion();
   const style = { aspectRatio: `${item.width} / ${item.height}` };
-  const classes = `block w-full h-auto rounded-[4px] border border-line bg-line ${className}`;
+  const classes = `block w-full h-auto rounded-lg border border-line bg-surface ${className}`;
 
   if (item.src.endsWith(".mp4")) {
     const autoplay = item.loop && !reduced;
@@ -71,12 +71,9 @@ const FullSizeLink = ({ href }) => (
     href={asset(href)}
     target="_blank"
     rel="noreferrer"
-    className="group text-text-2 hover:text-text-1 transition-colors"
+    className="group text-text-2 underline decoration-line underline-offset-4 hover:text-text-1 hover:decoration-text-1 transition-colors"
   >
-    Open full size{" "}
-    <span className="inline-block transition-transform duration-300 group-hover:translate-x-[.15em] group-hover:-translate-y-[.15em]">
-      ↗
-    </span>
+    Open full size <span className="nudge nudge-out">↗</span>
   </a>
 );
 
@@ -89,14 +86,14 @@ const widths = {
 
 const blocks = {
   heading: ({ text }) => (
-    <h2 className="text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-.025em] font-normal max-w-[20ch] text-balance mt-[clamp(16px,4vw,48px)] first:mt-0">
+    <h2 className="text-title md:text-heading tracking-[-0.02em] font-normal max-w-[24ch] text-balance mt-8 md:mt-12 -mb-2 first:mt-0">
       {text}
     </h2>
   ),
 
   // `text` is one paragraph, or a list of paragraphs.
   text: ({ text }) => (
-    <div className="grid gap-4 max-w-[60ch] text-text-2 text-[1.1rem]">
+    <div className="grid gap-4 max-w-[640px] text-body md:text-lead text-text-2">
       {[].concat(text).map((paragraph, i) => (
         <p key={i}>{paragraph.trim()}</p>
       ))}
@@ -129,8 +126,8 @@ const blocks = {
     const portrait = items.every((item) => item.height > item.width);
     return (
       <figure className="w-full">
-        <div className={portrait ? "overflow-x-auto pb-2 -mx-[var(--pad)] px-[var(--pad)] min-[820px]:mx-0 min-[820px]:px-0 min-[820px]:overflow-visible" : ""}>
-          <div className={`flex gap-[clamp(10px,1.6vw,20px)] ${portrait ? "w-max min-[820px]:w-full" : "flex-col min-[560px]:flex-row"}`}>
+        <div className={portrait ? "overflow-x-auto pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible" : ""}>
+          <div className={`flex gap-4 md:gap-6 ${portrait ? "w-max md:w-full" : "flex-col sm:flex-row"}`}>
             {items.map((item) => (
               // Grow in proportion to aspect ratio so the row shares one
               // height — only once the row is laid out horizontally.
@@ -138,8 +135,8 @@ const blocks = {
                 key={item.src}
                 className={
                   portrait
-                    ? "w-[min(62vw,240px)] shrink-0 min-[820px]:w-auto min-[820px]:[flex:var(--ratio)_1_0%]"
-                    : "min-[560px]:[flex:var(--ratio)_1_0%]"
+                    ? "w-[200px] shrink-0 md:w-auto md:[flex:var(--ratio)_1_0%]"
+                    : "sm:[flex:var(--ratio)_1_0%]"
                 }
                 style={{ "--ratio": item.width / item.height }}
               >
@@ -158,7 +155,7 @@ const blocks = {
   compare: ({ before, after, caption }) => (
     // Portrait pairs (phone screens) are kept narrower so they don't tower
     <figure className={`w-full ${before.height > before.width ? "max-w-[600px]" : "max-w-[880px]"}`}>
-      <div className="grid grid-cols-2 gap-[clamp(10px,1.6vw,20px)] items-start">
+      <div className="grid grid-cols-2 gap-4 md:gap-6 items-start">
         {[before, after].map((item) => (
           <div key={item.src}>
             <Media item={item} />
@@ -174,7 +171,7 @@ const blocks = {
   // sideways.
   scroll: ({ caption, fullSrc, ...item }) => (
     <figure className="w-full">
-      <div className="overflow-x-auto rounded-[4px] border border-line" tabIndex={0} aria-label={`${item.alt} — scroll sideways`}>
+      <div className="overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} aria-label={`${item.alt} — scroll sideways`}>
         <img
           src={asset(item.src)}
           alt={item.alt}
@@ -182,7 +179,7 @@ const blocks = {
           height={item.height}
           loading="lazy"
           decoding="async"
-          className="block h-[clamp(320px,48vw,560px)] w-auto max-w-none"
+          className="block h-80 md:h-[480px] lg:h-[560px] w-auto max-w-none"
         />
       </div>
       <Caption>
@@ -198,15 +195,14 @@ const blocks = {
   ),
 
   // Tall full-page designs (wireframes, long pages): shown in a fixed-height
-  // frame that scrolls vertically. data-lenis-prevent lets the mouse wheel
-  // scroll the frame instead of the page's smooth scroller.
+  // frame that scrolls vertically. overscroll-contain stops the page taking
+  // over when the frame reaches its end.
   page: ({ size = "narrow", caption, fullSrc, ...item }) => (
     <figure className={`w-full ${widths[size]}`}>
       <div
-        data-lenis-prevent
         tabIndex={0}
         aria-label={`${item.alt} — scroll to see the whole page`}
-        className={`${size === "small" ? "max-h-[min(60vh,480px)]" : "max-h-[clamp(420px,72vh,760px)]"} overflow-y-auto overscroll-contain rounded-[4px] border border-line bg-line`}
+        className={`${size === "small" ? "max-h-[480px]" : "max-h-[560px] md:max-h-[720px]"} overflow-y-auto overscroll-contain rounded-lg border border-line bg-surface`}
       >
         <img
           src={asset(item.src)}
@@ -233,16 +229,16 @@ const blocks = {
   // "My role" / "Results" summary at the top of a case study: two short
   // labelled lists side by side.
   summary: ({ role, results }) => (
-    <div className="w-full grid grid-cols-1 min-[620px]:grid-cols-2 gap-x-[clamp(32px,6vw,96px)] gap-y-8 border-y border-line py-[clamp(24px,3vw,36px)]">
+    <div className="w-full grid-12 gap-y-8 border-y border-line py-8">
       {[
         ["My role", role],
         ["Results", results],
       ]
         .filter(([, items]) => items?.length)
         .map(([label, items]) => (
-          <div key={label}>
-            <div className="font-mono text-[.7rem] tracking-[.06em] uppercase text-text-3 mb-3">{label}</div>
-            <ul className="grid gap-1.5 text-text-1 text-[1rem] leading-[1.45]">
+          <div key={label} className="col-span-12 md:col-span-6 lg:col-span-5 lg:even:col-start-7">
+            <div className="label mb-4">{label}</div>
+            <ul className="grid gap-2 text-body text-text-1">
               {items.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -253,9 +249,9 @@ const blocks = {
   ),
 
   list: ({ items }) => (
-    <ul className="grid gap-3 max-w-[60ch] text-text-2 text-[1.1rem] list-disc pl-[1.2em] marker:text-text-3">
+    <ul className="grid gap-2 max-w-[640px] text-body md:text-lead text-text-2 list-disc pl-6 marker:text-text-3">
       {items.map((item, i) => (
-        <li key={i} className="pl-1">
+        <li key={i} className="pl-2">
           {item}
         </li>
       ))}
@@ -263,12 +259,12 @@ const blocks = {
   ),
 
   quote: ({ text, attribution }) => (
-    <blockquote className="max-w-[40ch] my-[clamp(8px,2vw,24px)]">
-      <p className="text-[clamp(1.35rem,2.6vw,1.9rem)] leading-[1.25] tracking-[-.015em] text-balance">
+    <blockquote className="max-w-[640px] my-4 md:my-8 border-l-2 border-text-1 pl-6">
+      <p className="text-title md:text-heading tracking-[-0.02em] text-balance">
         “{text}”
       </p>
       {attribution && (
-        <footer className="mt-3 font-mono text-[.74rem] text-text-3">- {attribution}</footer>
+        <footer className="mt-4 text-small text-text-3">{attribution}</footer>
       )}
     </blockquote>
   ),
@@ -276,7 +272,7 @@ const blocks = {
 
 export const CaseStudySections = ({ sections }) => (
   // minmax(0, 1fr) stops wide content (the scroll block) stretching the column
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-[clamp(28px,4vw,48px)] justify-items-start">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:gap-10 justify-items-start">
     {sections.map((section, i) => {
       const Block = blocks[section.type];
       return Block ? <Block key={i} {...section} /> : null;

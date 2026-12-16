@@ -23,10 +23,10 @@ export const CaseStudy = () => {
 
   if (!project) {
     return (
-      <section className="p-8 min-h-dvh flex items-center justify-center">
+      <section className="py-32 flex items-center justify-center">
         <div className="text-center">
           <p className="text-text-2 mb-4">That project doesn&apos;t exist.</p>
-          <Link to="/" className="text-accent underline">
+          <Link to="/" className="text-text-1 underline underline-offset-4">
             Back home
           </Link>
         </div>
@@ -37,89 +37,80 @@ export const CaseStudy = () => {
   const next = getNextProject(slug);
 
   return (
-    <section key={slug} className="pt-[clamp(24px,4vw,48px)] pb-16">
+    <article key={slug} className="pt-8">
       <button
         type="button"
         onClick={goBack}
-        aria-label="Back to all work"
-        className="inline-grid place-items-center w-11 h-11 -ml-3 cursor-pointer text-text-3 hover:text-text-1 transition-colors"
+        className="group inline-flex items-center gap-2 h-10 text-small text-text-2 hover:text-text-1 transition-colors cursor-pointer"
       >
-        <svg width="14" height="26" viewBox="0 0 14 26" fill="none" aria-hidden="true">
-          <path
-            d="M12.5 1.5 1.5 13l11 11.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <span className="nudge nudge-left" aria-hidden="true">←</span> All work
       </button>
 
-      {/* Facts + device */}
-      <div className="animate-rise mt-[clamp(24px,5vw,64px)] grid grid-cols-1 min-[820px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-[clamp(32px,6vw,96px)] items-center">
-        <div className="text-[.95rem] leading-[1.45]">
-          <div className="mb-8">
-            <h1 className="text-base font-semibold">{project.title}</h1>
+      {/* Title, summary and facts beside the mockup */}
+      <header className="animate-rise mt-8 md:mt-12 grid-12 gap-y-12 items-center">
+        <div className="col-span-12 md:col-span-10 lg:col-span-5">
+          <p className="label">
+            {project.projectType} · {project.isSoon ? `Coming ${project.year}` : project.year}
+          </p>
+          <h1 className="mt-2 text-display-s md:text-display-m tracking-[-0.03em] font-normal text-balance">
+            {project.title}
+          </h1>
+          <p className="mt-6 text-lead text-text-2 max-w-[40ch]">{project.intro}</p>
+
+          <dl className="mt-8 grid grid-cols-2 gap-6 max-w-[400px]">
             <div>
-              {project.projectType} · {project.isSoon ? `Coming ${project.year}` : project.year}
+              <dt className="label">Tools</dt>
+              <dd className="mt-2 text-small text-text-2">{project.tools.join(", ")}</dd>
             </div>
-          </div>
-
-          <p className="text-text-2 max-w-[36ch] mb-8">{project.intro}</p>
-
-          <div className="text-text-3 mb-8">
-            <div className="font-mono text-[.7rem] tracking-[.06em] uppercase mb-1.5">Tools</div>
-            {project.tools.map((tool) => (
-              <div key={tool}>{tool}</div>
-            ))}
-          </div>
-
-          {project.linkHref && (
-            <a
-              href={project.linkHref}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex gap-[.4em] text-text-2 hover:text-text-1 transition-colors"
-            >
-              {project.linkLabel}
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-[.15em] group-hover:-translate-y-[.15em]">
-                ↗
-              </span>
-            </a>
-          )}
+            {project.linkHref && (
+              <div>
+                <dt className="label">Live</dt>
+                <dd className="mt-2 text-small">
+                  <a
+                    href={project.linkHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group text-text-2 underline decoration-line underline-offset-4 hover:text-text-1 hover:decoration-text-1 transition-colors"
+                  >
+                    {project.linkLabel} <span className="nudge nudge-out">↗</span>
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
         </div>
 
-        <div className="min-w-0 max-[819px]:-order-1">
+        <div className="col-span-12 min-w-0 lg:col-span-7 lg:col-start-6">
           <ProjectDevice device={project.device} />
         </div>
-      </div>
+      </header>
 
-      {/* Story — the project's content blocks */}
-      <div className="mt-[clamp(80px,12vw,160px)]">
+      {/* Story: the project's content blocks */}
+      <div className="mt-24 md:mt-32">
         <CaseStudySections sections={project.sections} />
       </div>
 
       {/* Next project, or back home at the end of the list */}
-      <div className="mt-[clamp(80px,12vw,140px)] border-t border-line pt-6 flex justify-between gap-4 text-[.95rem]">
+      <nav aria-label="More work" className="mt-24 md:mt-32 border-t border-line py-8 md:py-12 flex flex-wrap items-center justify-between gap-4">
+        {/* Only the title itself is clickable, not the label or the row */}
+        <span className="label">{next ? "Next project" : "That’s everything"}</span>
         {next ? (
-          <>
-            <span className="text-text-3">Next</span>
-            <Link to={`/work/${next.slug}`} className="group text-text-2 hover:text-text-1 transition-colors">
-              {next.title}{" "}
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-[.25em]">
-                →
-              </span>
-            </Link>
-          </>
-        ) : (
-          <Link to="/" className="group ml-auto text-text-2 hover:text-text-1 transition-colors">
-            Back to home{" "}
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-[.25em]">
-              →
-            </span>
+          <Link
+            to={`/work/${next.slug}`}
+            className="group text-title md:text-heading tracking-[-0.02em] text-text-1 hover:text-text-2 transition-colors"
+          >
+            {next.title} <span className="nudge nudge-right">→</span>
           </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={goBack}
+            className="group text-title md:text-heading tracking-[-0.02em] text-text-1 hover:text-text-2 transition-colors cursor-pointer"
+          >
+            Back to all work <span className="nudge nudge-right">→</span>
+          </button>
         )}
-      </div>
-    </section>
+      </nav>
+    </article>
   );
 };

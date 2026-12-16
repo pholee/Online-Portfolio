@@ -1,8 +1,9 @@
 import { useScrollNav } from "../../hooks/useScrollNav";
+import { archiveProjects } from "../../data/projects";
 
 const sections = [
   { id: "#work", label: "Featured" },
-  { id: "#archive", label: "Archive" },
+  ...(archiveProjects.length ? [{ id: "#archive", label: "Archive" }] : []),
   { id: "#about", label: "About" },
 ];
 
@@ -10,10 +11,10 @@ export const Home = () => {
   const scrollTo = useScrollNav();
 
   return (
-    <section id="home">
+    <section id="home" className="pb-24 md:pb-32 lg:pb-40">
       {/* Header */}
-      <header className="animate-rise flex justify-end items-start gap-6 pt-[clamp(28px,5vw,56px)]">
-        <nav aria-label="Primary" className="grid justify-items-end gap-0.5 text-[.9rem] text-text-3">
+      <header className="animate-rise flex justify-end items-start pt-8 md:pt-10 lg:pt-14">
+        <nav aria-label="Primary" className="grid justify-items-end text-small text-text-3">
           {sections.map((section) => (
             <button
               key={section.id}
@@ -28,13 +29,9 @@ export const Home = () => {
       </header>
 
       {/* Statement */}
-      <h1
-        className="animate-rise [animation-delay:.12s] text-[clamp(2rem,5.4vw,4.25rem)] leading-[1.06] tracking-[-.028em] font-normal max-w-[19ch] text-balance mt-[clamp(52px,9vw,120px)]"
-      >
+      <h1 className="animate-rise [animation-delay:.12s] mt-12 md:mt-20 lg:mt-28 text-display-s md:text-display-m lg:text-display-l tracking-[-0.03em] font-normal max-w-[640px] lg:max-w-[800px] text-balance">
         Phoebe Lee designs user experiences and builds the apps behind them.{" "}
-        <span className="block text-text-3">
-          UX designer studying Computer Science in London.
-        </span>
+        <span className="block text-text-3">UX designer studying Computer Science in London.</span>
       </h1>
     </section>
   );

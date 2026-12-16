@@ -1,20 +1,57 @@
 @import "tailwindcss";
 @import "./styles/devices.css";
 
+/*
+  Design tokens
+
+  Spacing: an 8px grid. Tailwind's spacing unit is 4px, so layout uses even
+  steps only (2 = 8px, 4 = 16px, 6 = 24px, 8 = 32px, 12 = 48px, 16 = 64px,
+  20 = 80px, 24 = 96px, 32 = 128px, 40 = 160px). A 4px half-step (1) is kept
+  for tight pairs such as a label and its value.
+
+  Type: every line height is a multiple of 8 (or 4 for the smallest sizes), so
+  text sits on the same rhythm as the spacing.
+
+  Layout: a 12-column grid, 24px gutters, 1200px max content width, with
+  24px / 32px / 48px page margins at mobile / tablet / desktop.
+*/
 @theme {
   --font-body: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-serif: "Instrument Serif", Georgia, serif;
 
+  /* Warm neutrals, all checked against the background (WCAG contrast):
+     text-1 16.3:1, text-2 8.6:1, text-3 5.5:1 */
   --color-background: #FBF7F0;
-  --color-text-1: #14131A;
-  --color-text-2: #544D45;
-  --color-text-3: #736B61;
-  --color-line: rgba(20, 19, 26, 0.12);
-  --color-accent: #3B82F6;
+  --color-surface: #F3EEE5;
+  --color-text-1: #1C1A17;
+  --color-text-2: #4D4740;
+  --color-text-3: #6B645B;
+  --color-line: rgba(28, 26, 23, 0.12);
+  --color-accent: #1C1A17;
 
-  --container: 1240px;
-  --pad: clamp(16px, 4.5vw, 56px);
+  --container: 1200px;
+
+  /* Type scale: size / line height */
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.08em;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-lead: 18px;
+  --text-lead--line-height: 28px;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-heading: 32px;
+  --text-heading--line-height: 40px;
+  --text-display-s: 40px;
+  --text-display-s--line-height: 48px;
+  --text-display-m: 48px;
+  --text-display-m--line-height: 56px;
+  --text-display-l: 64px;
+  --text-display-l--line-height: 72px;
 }
 
 /* Device mockup materials — not Tailwind utilities, only read by devices.css */
@@ -26,26 +63,41 @@
   --bezel: #141317;
 }
 
+html {
+  /* Native scrolling. In-page links glide, and land 32px from the top. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 32px;
+  -webkit-text-size-adjust: 100%;
+}
+
 html, body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 24px;
   background: var(--color-background);
   color: var(--color-text-1);
   -webkit-font-smoothing: antialiased;
-  /* Plain arrow over text instead of the I-beam; links and buttons still
-     set their own pointer cursor. */
-  cursor: default;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-text-1);
+  color: var(--color-background);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -54,13 +106,45 @@ html, body {
 }
 
 @layer utilities {
-  /* Page load-in: starts visible-ish and settles, never parked at opacity 0 */
+  /* Page load-in: a short, small settle — never parked at opacity 0 */
   @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
 
   .animate-rise {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Small mono labels: Type · Year, section labels, captions' meta */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-3);
+  }
+
+  /* Arrow that nudges on hover, used by every text link with ↗ or → */
+  .nudge {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .group:hover .nudge-out {
+    transform: translate(2px, -2px);
+  }
+  .group:hover .nudge-right {
+    transform: translateX(4px);
+  }
+  .group:hover .nudge-left {
+    transform: translateX(-4px);
+  }
+
+  /* The page frame: 12 columns, 24px gutters */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
   }
 }

@@ -1,10 +1,12 @@
 import { useNavigate, useLocation } from "react-router";
-import { useLenis, SCROLL_EASE } from "../context/LenisContext";
 
+// Scrolls to a section of the homepage (e.g. "#about"), or to the very top
+// for "#home". From a case study, it goes to the homepage first and lands on
+// that section. CSS scroll-behavior gives the glide and honours reduced motion;
+// scroll-padding-top keeps the section clear of the sticky header.
 export const useScrollNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const lenisRef = useLenis();
 
   return (id) => {
     if (location.pathname !== "/") {
@@ -12,28 +14,11 @@ export const useScrollNav = () => {
       return;
     }
     if (id === "#home") {
-      // "Home" means the very top of the page, not the #home section's own
-      // element position — that section sits just below the sticky header
-      // in normal flow, so scrolling to it leaves the header awkwardly
-      // overlapping the hero's first line instead of a clean top.
-      if (lenisRef?.current) {
-        lenisRef.current.scrollTo(0, SCROLL_EASE);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      window.scrollTo({ top: 0 });
       return;
     }
-    // getElementById rather than querySelector — project slugs like
-    // "2d-platformer-game" start with a digit, which isn't a valid CSS id
-    // selector.
-    const el = document.getElementById(id.replace(/^#/, ""));
-    if (!el) return;
-    if (lenisRef?.current) {
-      // Lenis 1.3's scrollTo doesn't resolve CSS-selector strings — pass the
-      // resolved element itself.
-      lenisRef.current.scrollTo(el, SCROLL_EASE);
-    } else {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    // getElementById rather than querySelector: slugs like "2d-platformer-game"
+    // start with a digit, which isn't a valid CSS id selector.
+    document.getElementById(id.replace(/^#/, ""))?.scrollIntoView();
   };
 };

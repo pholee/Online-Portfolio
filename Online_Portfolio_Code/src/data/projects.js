@@ -32,128 +32,147 @@ export const projects = [
 
   // ---------- Featured ----------
   {
-    slug: "hoomanz-game",
-    title: "hoomanz.game",
+    slug: "interior-designer",
+    archive: false,
+    title: "Interior Designer",
     projectType: "User experience",
-    year: "2025",
-    tools: ["Figma", "Wireframing", "User flows"],
-    linkLabel: "Visit live site",
-    linkHref: "https://www.hoomanz.game/",
+    year: "2026",
+    tools: ["Figma", "Wireframing"],
     teaser:
-      "A launch redesign for Koffeecup's first in-house game, and a web app that took its Gamescom competition online.",
+      "A short decorating game on Meta Horizon Worlds that I designed from brief to final game, on a tight turnaround of around two months.",
     intro:
-      "Hoomanz is Koffeecup's first in-house game - a short, cosy puzzle platformer about a small creature called Shoo. I redesigned hoomanz.game for launch and designed the web app that brought its Gamescom 2025 competition to players at home.",
+      "Interior Designer is a short, 20-minute decorating game on Meta Horizon Worlds. Players earn furniture through a gacha-style system while decorating rooms for a cast of quirky clients.",
     sections: [
       {
         type: "summary",
         role: [
-          "Redesigned the site's structure, navigation and responsive layout.",
-          "Designed the UX for the competition web app.",
-          "Worked with the developers throughout the build.",
+          "Led the design, from brief to final game.",
+          "Produced the wireframes and the wireflow for the project kickoff.",
+          "Prototyped and refined the room customisation system.",
         ],
         results: [
-          "The competition received around 120 entries, three-quarters through the web app.",
-          "All five shortlisted designs were submitted online after Gamescom 2025.",
-          "The site linked players to all six launch storefronts.",
+          "Interior Designer is live on Meta Horizon Worlds.",
+          "The team delivered a polished game on a tight turnaround of around two months.",
         ],
       },
-      { type: "heading", text: "A launch site that had to work on every screen" },
+      { type: "heading", text: "From brief to wireflow" },
       {
         type: "text",
         text: [
-          "In Hoomanz, players control Shoo, a small creature shooing away the hoomanz invading their planet. For the game's launch, I redesigned hoomanz.game alongside Koffeecup's Marketing Lead. They made the main calls on content - launch links, new information about the game including trailers, and space for community events - while I redesigned the site itself.",
-          "The previous site was difficult to navigate and wasn't responsive on mobile, so both became the starting point for the redesign.",
+          "I started on the project with one game designer and the brief. Working from references to other games, I built up wireframes and worked with the game designer to iron out early UX issues, such as how the game economy would work.",
+          "After a week of collaboration, this became a wireflow for the creative director to review, and the starting point for the project kickoff with the wider team.",
         ],
       },
-      { type: "heading", text: "Navigation and layout" },
       {
-        type: "text",
-        text:
-          "I introduced a new navigation header and designed the layout responsively from the start. Two developers built the site, and I worked with them on and off throughout to get the details right at each screen size. The launch links point players to all six storefronts: Steam, PlayStation 5, Xbox, Nintendo Switch, the Epic Games Store and macOS.",
+        type: "image",
+        src: "work/interior-designer/title-art.webp",
+        alt: "Interior Designer title art: the game's cast of customers in a furnished room",
+        width: 2400,
+        height: 1350,
       },
+      { type: "heading", text: "The core loop" },
       {
-        type: "page",
-        src: "work/hoomanz-game/wireframe-desktop.webp",
-        alt: "Desktop wireframe of the redesigned hoomanz.game homepage, from the navigation header and launch links through the trailer, game features and team section",
-        width: 1400,
-        height: 7990,
-        caption: "Desktop homepage wireframe",
-        size: "small",
-        fullSrc: "work/hoomanz-game/wireframe-desktop-full.webp",
+        type: "gallery",
+        caption: "The core loop, from a client's brief to their review",
+        items: [
+          {
+            src: "work/interior-designer/screen-1.webp",
+            alt: "A customer, Baron Blanket, briefs the player on their living room",
+            width: 810,
+            height: 1440,
+            label: "1 · Brief",
+          },
+          {
+            src: "work/interior-designer/screen-2.webp",
+            alt: "A customer reacting to the room with hearts and smiles as it is furnished",
+            width: 810,
+            height: 1440,
+            label: "2 · Reaction",
+          },
+          {
+            src: "work/interior-designer/screen-3.webp",
+            alt: "Placing furniture from the inventory, grouped by category",
+            width: 810,
+            height: 1438,
+            label: "3 · Inventory",
+          },
+          {
+            src: "work/interior-designer/screen-4.webp",
+            alt: "A lootbox reveal: \"You unboxed 5 items!\"",
+            width: 810,
+            height: 1440,
+            label: "4 · Rewards",
+          },
+          {
+            src: "work/interior-designer/screen-5.webp",
+            alt: "The customer review screen with a rating and rewards",
+            width: 810,
+            height: 1440,
+            label: "5 · Review",
+          },
+        ],
       },
-      {
-        type: "text",
-        text:
-          "The site also leans into the game's personality, with micro-animations throughout and a live scare counter that tallies every time a player scares a hooman in-game - and it really does update.",
-      },
-      { type: "heading", text: "Taking a Gamescom competition online" },
+      { type: "heading", text: "Iterating on moving furniture" },
       {
         type: "text",
         text: [
-          "To build hype for launch, Koffeecup ran a competition at Gamescom 2025, inviting visitors to design their own version of Shoo. The winning design would be added to the game as an unlockable outfit.",
-          "Koffeecup also wanted the competition to reach players beyond the event. With that in mind, I designed an embedded web app on hoomanz.game that gathered every entry in one place for judging, and let anyone take part from the show floor or from home:",
+          "The goal of the prototypes was to find what felt and looked best when moving furniture. The first version was clunky, with a large 3D bounding box around each item. Since items couldn't be stacked, the full box wasn't needed, so I confined the placement grid to the floor.",
+          "Overlapping items were also hard to notice on a static model, so I added a slight animation and an alert pip to flag them. I spotted these issues in my own testing and while working with the developers as they brought the initial wireflow into the game, alongside our weekly half-hour playtest sessions.",
         ],
+      },
+      {
+        type: "compare",
+        caption: "Feedback when moving furniture, from first prototype to final",
+        before: {
+          src: "work/interior-designer/prototype-start.mp4",
+          alt: "First prototype of the feedback shown while moving a bed in edit mode",
+          width: 480,
+          height: 880,
+          loop: true,
+          label: "First prototype",
+        },
+        after: {
+          src: "work/interior-designer/prototype-final.mp4",
+          alt: "Final prototype of the feedback shown while moving a bed in edit mode",
+          width: 480,
+          height: 882,
+          loop: true,
+          label: "Final",
+        },
+      },
+      {
+        type: "text",
+        text:
+          "Many smaller refinements then added up to a smooth final experience:",
       },
       {
         type: "list",
         items: [
-          "Print the character sheet.",
-          "Colour in their own version of Shoo.",
-          "Photograph the finished design.",
-          "Preview it on a 3D model of Shoo before submitting.",
+          "Deciding what happens to a misplaced item when the inventory is opened and another item is placed.",
+          "Working around edge cases in item placement.",
+          "Manually tuning the camera's speed while dragging items.",
         ],
-      },
-      {
-        type: "gallery",
-        items: [
-          {
-            src: "work/hoomanz-game/gamescom-scanning.webp",
-            alt: "A visitor at Gamescom 2025 holding a coloured-in Hoomanz character sheet and scanning it with their phone",
-            width: 2000,
-            height: 1125,
-            label: "Scanning a character sheet at Gamescom 2025",
-          },
-          {
-            src: "work/hoomanz-game/shoo-app.mp4",
-            alt: "The hoomanz.game web app on a phone, capturing a coloured-in Shoo character sheet",
-            width: 720,
-            height: 720,
-            loop: true,
-            label: "Instructional video",
-          },
-        ],
-      },
-      {
-        type: "text",
-        text:
-          "At Gamescom, visitors used the scanner on their own phones, while players at home entered through the same app.",
-      },
-      { type: "heading", text: "Working within constraints" },
-      {
-        type: "text",
-        text:
-          "I proposed giving community events and competitions their own tabs, so they could grow independently of the launch content. However, time and budget didn't allow for it, so they live in a dedicated section on the homepage instead.",
-      },
-      {
-        type: "page",
-        src: "work/hoomanz-game/wireframe-community.webp",
-        alt: "Wireframe of a dedicated Community page with a Discord link, the scare count, community-made skins, speedruns and the blog",
-        width: 1400,
-        height: 4238,
-        caption: "Community page wireframe",
-        size: "small",
-        fullSrc: "work/hoomanz-game/wireframe-community-full.webp",
       },
       { type: "heading", text: "The outcome" },
       {
         type: "text",
-        text: [
-          "The redesigned site went live for the game's launch, with clearer navigation, a layout that works on phones, and a way for players anywhere to enter the competition.",
-          "The competition received around 120 submissions. Only 30 came from Gamescom itself - around 90, three-quarters of the total, came through the web app, and all five designs on the final shortlist were submitted online.",
-        ],
+        text:
+          "Interior Designer went from brief to launch in around two months and is live on Meta Horizon Worlds.",
+      },
+      { type: "heading", text: "The final game" },
+      {
+        type: "image",
+        src: "work/interior-designer/gameplay.mp4",
+        alt: "Gameplay recording of Interior Designer",
+        width: 540,
+        height: 930,
+        size: "phone",
+        poster: "work/interior-designer/gameplay-poster.webp",
+        caption: "Gameplay walkthrough (5 min)",
       },
     ],
-    device: "hoomanz",
+    device: "interior",
+    thumb: "work/interior-designer/thumb.webp",
   },
   {
     slug: "star-city",
@@ -295,7 +314,7 @@ export const projects = [
     {
     slug: "koffeekickstart-net",
     title: "koffeekickstart.net",
-    projectType: "Web development",
+    projectType: "UX design and build",
     year: "2026",
     tools: ["Figma", "Wireframing", "React"],
     teaser:
@@ -319,7 +338,7 @@ export const projects = [
       {
         type: "text",
         text: [
-          "Koffeecup had a known problem with staff turnover, with 30% of new hires leaving within their first month. Onboarding had never been standardised - each department lead was trusted to run their own, so what a new starter learnt, and when, varied from team to team.",
+          "Too many new hires were leaving early, and onboarding had never been standardised - each department lead was trusted to run their own, so what a new starter learnt, and when, varied from team to team.",
           "HR asked me to design and build an in-house platform to support new hires. It needed to bring onboarding into one place - introducing past products, setting out the logins and tech each person needed, and pointing people to their department's tutorials - while feeling branded and stylish enough to reflect the studio. Integration with Notion, HiBob and Google was a must, so the company could pull all of its information together.",
         ],
       },
@@ -362,7 +381,7 @@ export const projects = [
       {
         type: "list",
         items: [
-          "First-month turnover, against the 30% of new hires who were leaving before the platform existed.",
+          "First-month turnover, compared with the rate before the platform existed.",
           "Checklist completion rate - how many new starters finished every task.",
           "Time to complete onboarding, from first login to the final checklist item.",
           "A short survey at the end of each new starter's first month, repeating the discovery questions to see whether the original needs had been met.",
@@ -370,6 +389,130 @@ export const projects = [
       },
     ],
     device: "koffee",
+  },
+  {
+    slug: "hoomanz-game",
+    title: "hoomanz.game",
+    projectType: "User experience",
+    year: "2025",
+    tools: ["Figma", "Wireframing", "User flows"],
+    linkLabel: "Visit live site",
+    linkHref: "https://www.hoomanz.game/",
+    teaser:
+      "A launch redesign for Koffeecup's first in-house game, and a web app that took its Gamescom competition online.",
+    intro:
+      "Hoomanz is Koffeecup's first in-house game - a short, cosy puzzle platformer about a small creature called Shoo. I redesigned hoomanz.game for launch and designed the web app that brought its Gamescom 2025 competition to players at home.",
+    sections: [
+      {
+        type: "summary",
+        role: [
+          "Redesigned the site's structure, navigation and responsive layout.",
+          "Designed the UX for the competition web app.",
+          "Worked with the developers throughout the build.",
+        ],
+        results: [
+          "The competition received around 120 entries through the web app, three-quarters of them after Gamescom 2025 had ended.",
+          "All five shortlisted designs were submitted after the event.",
+          "The site linked players to all six launch storefronts.",
+        ],
+      },
+      { type: "heading", text: "A launch site that had to work on every screen" },
+      {
+        type: "text",
+        text: [
+          "In Hoomanz, players control Shoo, a small creature shooing away the hoomanz invading their planet. For the game's launch, I redesigned hoomanz.game alongside Koffeecup's Marketing Lead. They made the main calls on content - launch links, new information about the game including trailers, and space for community events - while I redesigned the site itself.",
+          "The previous site was difficult to navigate and wasn't responsive on mobile, so both became the starting point for the redesign.",
+        ],
+      },
+      { type: "heading", text: "Navigation and layout" },
+      {
+        type: "text",
+        text:
+          "I introduced a new navigation header and designed the layout responsively from the start. Two developers built the site, and I worked with them on and off throughout to get the details right at each screen size. The launch links point players to all six storefronts: Steam, PlayStation 5, Xbox, Nintendo Switch, the Epic Games Store and macOS.",
+      },
+      {
+        type: "page",
+        src: "work/hoomanz-game/wireframe-desktop.webp",
+        alt: "Desktop wireframe of the redesigned hoomanz.game homepage, from the navigation header and launch links through the trailer, game features and team section",
+        width: 1400,
+        height: 7990,
+        caption: "Desktop homepage wireframe",
+        size: "small",
+        fullSrc: "work/hoomanz-game/wireframe-desktop-full.webp",
+      },
+      {
+        type: "text",
+        text:
+          "The site also leans into the game's personality, with micro-animations throughout and a live scare counter that tallies every time a player scares a hooman in-game - and it really does update.",
+      },
+      { type: "heading", text: "Taking a Gamescom competition online" },
+      {
+        type: "text",
+        text: [
+          "To build hype for launch, Koffeecup ran a competition at Gamescom 2025, inviting visitors to design their own version of Shoo. The winning design would be added to the game as an unlockable outfit.",
+          "Koffeecup also wanted the competition to reach players beyond the event. With that in mind, I designed an embedded web app on hoomanz.game that gathered every entry in one place for judging, and let anyone take part from the show floor or from home:",
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          "Print the character sheet.",
+          "Colour in their own version of Shoo.",
+          "Photograph the finished design.",
+          "Preview it on a 3D model of Shoo before submitting.",
+        ],
+      },
+      {
+        type: "gallery",
+        items: [
+          {
+            src: "work/hoomanz-game/gamescom-scanning.webp",
+            alt: "A visitor at Gamescom 2025 holding a coloured-in Hoomanz character sheet and scanning it with their phone",
+            width: 2000,
+            height: 1125,
+            label: "Scanning a character sheet at Gamescom 2025",
+          },
+          {
+            src: "work/hoomanz-game/shoo-app.mp4",
+            alt: "The hoomanz.game web app on a phone, capturing a coloured-in Shoo character sheet",
+            width: 720,
+            height: 720,
+            loop: true,
+            label: "Instructional video",
+          },
+        ],
+      },
+      {
+        type: "text",
+        text:
+          "At Gamescom, visitors used the scanner on their own phones, while players at home entered through the same app.",
+      },
+      { type: "heading", text: "Working within constraints" },
+      {
+        type: "text",
+        text:
+          "I proposed giving community events and competitions their own tabs, so they could grow independently of the launch content. However, time and budget didn't allow for it, so they live in a dedicated section on the homepage instead.",
+      },
+      {
+        type: "page",
+        src: "work/hoomanz-game/wireframe-community.webp",
+        alt: "Wireframe of a dedicated Community page with a Discord link, the scare count, community-made skins, speedruns and the blog",
+        width: 1400,
+        height: 4238,
+        caption: "Community page wireframe",
+        size: "small",
+        fullSrc: "work/hoomanz-game/wireframe-community-full.webp",
+      },
+      { type: "heading", text: "The outcome" },
+      {
+        type: "text",
+        text: [
+          "The redesigned site went live for the game's launch, with clearer navigation, a layout that works on phones, and a way for players anywhere to enter the competition.",
+          "The competition received around 120 submissions, all through the web app. Around 30 came in during Gamescom itself - the other 90, three-quarters of the total, arrived after the event had ended, and all five designs on the final shortlist were among them.",
+        ],
+      },
+    ],
+    device: "hoomanz",
   },
   // ---------- Archive ----------
   /*
@@ -419,143 +562,7 @@ export const projects = [
    thumb: "moodboard",
  },
  */
-  {
-    slug: "interior-designer",
-    archive: true,
-    title: "Interior Designer",
-    projectType: "User experience",
-    year: "2026",
-    tools: ["Figma", "Wireframing"],
-    teaser:
-      "A short decorating game on Meta Horizon Worlds that I designed from brief to final game, on a tight turnaround of around two months.",
-    intro:
-      "Interior Designer is a short, 20-minute decorating game on Meta Horizon Worlds. Players earn furniture through a gacha-style system while decorating rooms for a cast of quirky clients.",
-    sections: [
-      {
-        type: "summary",
-        role: [
-          "Led the design, from brief to final game.",
-          "Produced the wireframes and the wireflow for the project kickoff.",
-          "Prototyped and refined the room customisation system.",
-        ],
-        results: [
-          "Interior Designer is live on Meta Horizon Worlds.",
-          "The team delivered a polished game on a tight turnaround of around two months.",
-        ],
-      },
-      { type: "heading", text: "From brief to wireflow" },
-      {
-        type: "text",
-        text: [
-          "I started on the project with one game designer and the brief. Working from references to other games, I built up wireframes and worked with the game designer to iron out early UX issues, such as how the game economy would work.",
-          "After a week of collaboration, this became a wireflow for the creative director to review, and the starting point for the project kickoff with the wider team.",
-        ],
-      },
-      {
-        type: "image",
-        src: "work/interior-designer/title-art.webp",
-        alt: "Interior Designer title art: the game's cast of customers in a furnished room",
-        width: 2400,
-        height: 1350,
-      },
-      { type: "heading", text: "The core loop" },
-      {
-        type: "gallery",
-        caption: "The core loop, from a client's brief to their review",
-        items: [
-          {
-            src: "work/interior-designer/screen-1.webp",
-            alt: "A customer, Baron Blanket, briefs the player on their living room",
-            width: 810,
-            height: 1440,
-            label: "1 · Brief",
-          },
-          {
-            src: "work/interior-designer/screen-2.webp",
-            alt: "A customer reacting to the room with hearts and smiles as it is furnished",
-            width: 810,
-            height: 1440,
-            label: "2 · Reaction",
-          },
-          {
-            src: "work/interior-designer/screen-3.webp",
-            alt: "Placing furniture from the inventory, grouped by category",
-            width: 810,
-            height: 1438,
-            label: "3 · Inventory",
-          },
-          {
-            src: "work/interior-designer/screen-4.webp",
-            alt: "A lootbox reveal: \"You unboxed 5 items!\"",
-            width: 810,
-            height: 1440,
-            label: "4 · Rewards",
-          },
-          {
-            src: "work/interior-designer/screen-5.webp",
-            alt: "The customer review screen with a rating and rewards",
-            width: 810,
-            height: 1440,
-            label: "5 · Review",
-          },
-        ],
-      },
-      { type: "heading", text: "Iterating on moving furniture" },
-      {
-        type: "text",
-        text: [
-          "The goal of the prototypes was to find what felt and looked best when moving furniture. The first version was clunky, with a large 3D bounding box around each item. Since items couldn't be stacked, the full box wasn't needed, so I confined the placement grid to the floor.",
-          "Overlapping items were also hard to notice on a static model, so I added a slight animation and an alert pip to flag them. I spotted these issues in my own testing and while working with the developers as they brought the initial wireflow into the game, alongside our weekly half-hour playtest sessions.",
-        ],
-      },
-      {
-        type: "compare",
-        caption: "Feedback when moving furniture, from first prototype to final",
-        before: {
-          src: "work/interior-designer/prototype-start.mp4",
-          alt: "First prototype of the feedback shown while moving a bed in edit mode",
-          width: 480,
-          height: 880,
-          loop: true,
-          label: "First prototype",
-        },
-        after: {
-          src: "work/interior-designer/prototype-final.mp4",
-          alt: "Final prototype of the feedback shown while moving a bed in edit mode",
-          width: 480,
-          height: 882,
-          loop: true,
-          label: "Final",
-        },
-      },
-      {
-        type: "text",
-        text:
-          "Many smaller refinements then added up to a smooth final experience:",
-      },
-      {
-        type: "list",
-        items: [
-          "Deciding what happens to a misplaced item when the inventory is opened and another item is placed.",
-          "Working around edge cases in item placement.",
-          "Manually tuning the camera's speed while dragging items.",
-        ],
-      },
-      { type: "heading", text: "The final game" },
-      {
-        type: "image",
-        src: "work/interior-designer/gameplay.mp4",
-        alt: "Gameplay recording of Interior Designer",
-        width: 540,
-        height: 930,
-        size: "phone",
-        poster: "work/interior-designer/gameplay-poster.webp",
-        caption: "Gameplay walkthrough (5 min)",
-      },
-    ],
-    device: "interior",
-    thumb: "work/interior-designer/thumb.webp",
-  },
+  /*
   {
     slug: "2d-platformer-game",
     archive: true,
@@ -583,6 +590,7 @@ export const projects = [
     device: "platformer",
     thumb: "work/2d-platformer-game/thumb.webp",
   },
+  */
   /*
   {
     slug: "this-portfolio",
