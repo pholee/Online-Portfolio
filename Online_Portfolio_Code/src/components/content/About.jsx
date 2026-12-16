@@ -27,10 +27,10 @@ const elsewhere = [
   { label: "Resume", href: `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}Phoebe_Lee_Resume.pdf` },
 ];
 
-const Column = ({ heading, children }) => (
+const Column = ({ heading, listClassName = "gap-6", children }) => (
   <div className="col-span-12 md:col-span-4">
     <h3 className="label mb-6">{heading}</h3>
-    <ul className="grid gap-6">{children}</ul>
+    <ul className={`grid ${listClassName}`}>{children}</ul>
   </div>
 );
 
@@ -58,14 +58,14 @@ export const About = () => (
         ))}
       </Column>
 
-      <Column heading="Elsewhere">
+      <Column heading="Elsewhere" listClassName="-mt-3">
         {elsewhere.map((link) => (
           <li key={link.label}>
             <a
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="group text-body text-text-2 hover:text-text-1 transition-colors"
+              className="group inline-flex items-center gap-1 h-11 text-body text-text-2 hover:text-text-1 transition-colors"
             >
               {link.label} <span className="nudge nudge-out">↗</span>
             </a>

@@ -41,9 +41,10 @@ export const CaseStudy = () => {
       <button
         type="button"
         onClick={goBack}
-        className="group inline-flex items-center gap-2 h-10 text-small text-text-2 hover:text-text-1 transition-colors cursor-pointer"
+        aria-label="Back to all work"
+        className="group inline-flex items-center size-11 text-title text-text-2 hover:text-text-1 transition-colors cursor-pointer"
       >
-        <span className="nudge nudge-left" aria-hidden="true">←</span> All work
+        <span className="nudge nudge-left" aria-hidden="true">←</span>
       </button>
 
       {/* Title, summary and facts beside the mockup */}

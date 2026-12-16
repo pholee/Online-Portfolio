@@ -13,16 +13,26 @@
     { type: "heading", text }
     { type: "text", text }                 one paragraph, or [paragraph, …]
     { type: "list", items: [text, …] }     bullet points
-    { type: "image", src, alt, width, height, caption?, size?: "wide" | "narrow" | "phone" | "small",
-      fullSrc? }                           fullSrc adds an "Open full size" link
-    { type: "gallery", items: [{ src, alt, width, height, label? }], caption? }
+    { type: "image", src, alt, width, height, caption?, size?, fullSrc?, mobileWidth?, focus? }
+                                           fullSrc adds an "Open full size" link;
+                                           mobileWidth (px) makes a detailed diagram
+                                           pannable on phones, opening at focus [x, y]
+    { type: "gallery", items: [{ src, alt, width, height, label? }], caption?, size? }
                                            one row at equal height
     { type: "compare", before: { …, label }, after: { …, label }, caption? }
-    { type: "scroll", src, alt, width, height, caption?, fullSrc? }
+                                           two landscape images side by side
+    { type: "scroll", src, alt, width, height, caption?, fullSrc?, focus? }
                                            very wide diagrams, scrolled sideways
     { type: "page", src, alt, width, height, caption?, fullSrc?, size? }
                                            very tall pages, scrolled within a frame
+    { type: "needs", items: [{ need, text, page }] }
+                                           user needs and the page each became
+    { type: "flow", from: { label, items }, product: { title, text }, to: { label, items } }
+                                           systems diagram; items are { title, text? }
     { type: "quote", text, attribution? }
+
+  `size` is one of three widths: "full" (the page), "column" (lines up with the
+  text) or "phone" (one portrait screen).
 
   `width` / `height` are the file's pixel size (they keep the layout steady
   while it loads). .mp4 files play as video — add `loop: true` for short
@@ -35,9 +45,9 @@ export const projects = [
     slug: "interior-designer",
     archive: false,
     title: "Interior Designer",
-    projectType: "User experience",
+    projectType: "Game UX",
     year: "2026",
-    tools: ["Figma", "Wireframing"],
+    tools: ["Figma"],
     teaser:
       "A short decorating game on Meta Horizon Worlds that I designed from brief to final game, on a tight turnaround of around two months.",
     intro:
@@ -55,6 +65,14 @@ export const projects = [
           "The team delivered a polished game on a tight turnaround of around two months.",
         ],
       },
+      {
+        type: "image",
+        src: "work/interior-designer/title-art.webp",
+        alt: "Interior Designer title art: the game's cast of customers in a furnished room",
+        width: 2400,
+        height: 1350,
+        caption: "Title art",
+      },
       { type: "heading", text: "From brief to wireflow" },
       {
         type: "text",
@@ -62,13 +80,6 @@ export const projects = [
           "I started on the project with one game designer and the brief. Working from references to other games, I built up wireframes and worked with the game designer to iron out early UX issues, such as how the game economy would work.",
           "After a week of collaboration, this became a wireflow for the creative director to review, and the starting point for the project kickoff with the wider team.",
         ],
-      },
-      {
-        type: "image",
-        src: "work/interior-designer/title-art.webp",
-        alt: "Interior Designer title art: the game's cast of customers in a furnished room",
-        width: 2400,
-        height: 1350,
       },
       { type: "heading", text: "The core loop" },
       {
@@ -121,24 +132,34 @@ export const projects = [
         ],
       },
       {
-        type: "compare",
-        caption: "Feedback when moving furniture, from first prototype to final",
-        before: {
-          src: "work/interior-designer/prototype-start.mp4",
-          alt: "First prototype of the feedback shown while moving a bed in edit mode",
-          width: 480,
-          height: 880,
-          loop: true,
-          label: "First prototype",
-        },
-        after: {
-          src: "work/interior-designer/prototype-final.mp4",
-          alt: "Final prototype of the feedback shown while moving a bed in edit mode",
-          width: 480,
-          height: 882,
-          loop: true,
-          label: "Final",
-        },
+        type: "gallery",
+        size: "column",
+        caption: "Feedback when moving furniture. In the game, the red pip flags two items that overlap.",
+        items: [
+          {
+            src: "work/interior-designer/prototype-start.mp4",
+            alt: "First prototype of the feedback shown while moving a bed in edit mode",
+            width: 480,
+            height: 880,
+            loop: true,
+            label: "First prototype",
+          },
+          {
+            src: "work/interior-designer/prototype-final.mp4",
+            alt: "Final prototype of the feedback shown while moving a bed in edit mode",
+            width: 480,
+            height: 882,
+            loop: true,
+            label: "Final prototype",
+          },
+          {
+            src: "work/interior-designer/overlap-in-game.webp",
+            alt: "The finished game: a sofa placed over a side table, with a red alert pip and the confirm button faded out",
+            width: 540,
+            height: 930,
+            label: "In the game",
+          },
+        ],
       },
       {
         type: "text",
@@ -157,9 +178,8 @@ export const projects = [
       {
         type: "text",
         text:
-          "Interior Designer went from brief to launch in around two months and is live on Meta Horizon Worlds.",
+          "The full loop shipped: clients brief the player, furniture is unboxed and placed, and each finished room earns a review and rewards. Interior Designer went from brief to launch in around two months and is live on Meta Horizon Worlds.",
       },
-      { type: "heading", text: "The final game" },
       {
         type: "image",
         src: "work/interior-designer/gameplay.mp4",
@@ -170,6 +190,12 @@ export const projects = [
         poster: "work/interior-designer/gameplay-poster.webp",
         caption: "Gameplay walkthrough (5 min)",
       },
+      { type: "heading", text: "What I learned" },
+      {
+        type: "text",
+        text:
+          "Some problems only show up once things move. Overlapping items were easy to miss on a static model, and the first bounding box only felt clunky when I dragged an item around. Prototyping the interaction, then testing it in the game with the developers, showed me what a wireflow couldn't.",
+      },
     ],
     device: "interior",
     thumb: "work/interior-designer/thumb.webp",
@@ -178,15 +204,15 @@ export const projects = [
     slug: "star-city",
     archive: false,
     title: "Star City",
-    projectType: "User experience",
+    projectType: "Game UX",
     year: "2025",
-    tools: ["Figma", "Wireframing"],
+    tools: ["Figma"],
     linkLabel: "Play in Meta Horizon Worlds",
     linkHref: "https://horizon.meta.com/world/1210055420890187/?hwsh=JyKmhJIgPZ",
     teaser:
       "Adapting a cosy VR life-sim on Meta Horizon Worlds into a game that feels at home on a phone.",
     intro:
-      "Star City is a cosy life-sim on Meta Horizon Worlds. Originally built for VR, it needed to become mobile-first - I redesigned its menus, controls and mini-games for touch.",
+      "Star City is a cosy life-sim on Meta Horizon Worlds. Originally built for VR, it needed to become mobile-first, so I redesigned its menus, controls and mini-games for touch.",
     sections: [
       {
         type: "summary",
@@ -217,7 +243,7 @@ export const projects = [
       },
       {
         type: "text",
-        text: "Interfaces built for VR can assume a player who looks around freely and points with a controller. On a phone, every action has to be clear at a glance and reachable with a thumb on a much smaller screen. I worked through the game's existing flows - the HUD and its menus, and systems such as player needs and constellations - to find where interactions would break down on touch.",
+        text: "Interfaces built for VR can assume a player who looks around freely and points with a controller. On a phone, every action has to be clear at a glance and reachable with a thumb on a much smaller screen. I worked through the game's existing flows, from the HUD and its menus to systems such as player needs and constellations, to find where interactions would break down on touch.",
       },
       {
         type: "scroll",
@@ -225,6 +251,7 @@ export const projects = [
         alt: "Wireflow of the needs, notification and player engagement systems",
         width: 6438,
         height: 1400,
+        focus: [0.055, 0.8],
         caption: "Needs system wireflow",
       },
       {
@@ -234,7 +261,9 @@ export const projects = [
         width: 2400,
         height: 1160,
         fullSrc: "work/star-city/vr-hud-full.webp",
-        caption: "VR HUD - navigation map",
+        mobileWidth: 1700,
+        focus: [0.45, 0.35],
+        caption: "VR HUD: navigation map",
       },
       {
         type: "image",
@@ -243,7 +272,9 @@ export const projects = [
         width: 2400,
         height: 1496,
         fullSrc: "work/star-city/vr-hud-menu-full.webp",
-        caption: "VR HUD - bottom menu flows",
+        mobileWidth: 2400,
+        focus: [0.25, 0.1],
+        caption: "VR HUD: bottom menu flows",
       },
       {
         type: "heading",
@@ -253,7 +284,7 @@ export const projects = [
         type: "text",
         text: [
           "In VR, menus floated in space or sat within the game world itself, and many actions were mapped to the controller's physical buttons. A phone has no such buttons, so every action needed something on screen to tap.",
-          "I remapped the controls to on-screen buttons, redesigned the menus for tap and swipe, and moved key menus to full screen - a pattern that works on a phone but would feel uncomfortable in VR. I also made interactive items larger and added more visual feedback. In VR, that level of feedback would disorient players; on a small screen, it makes clear what can be tapped and what has just happened.",
+          "I remapped the controls to on-screen buttons, redesigned the menus for tap and swipe, and moved key menus to full screen, a pattern that works on a phone but would feel uncomfortable in VR. I also made interactive items larger and added more visual feedback. In VR, that level of feedback would disorient players; on a small screen, it makes clear what can be tapped and what has just happened.",
         ],
       },
       {
@@ -274,32 +305,32 @@ export const projects = [
           label: "In game",
         },
       },
-      { type: "heading", text: "Rethinking the mini-games" },
-      {
-        type: "text",
-        text:
-          "Some mini-games relied on physical motion. Sweeping and cleaning worked by moving the controllers in VR, which has no equivalent on a phone. Rather than port it across, I designed a new timed mini-game for mobile to keep that moment of delight.",
-      },
       {
         type: "image",
         src: "work/star-city/fame.webp",
         alt: "The Fame screen: level 7 \"Star City Legend\" with unlockable cars and houses",
         width: 1226,
         height: 563,
-        size: "narrow",
-        caption: "Fame progression",
+        size: "column",
+        caption: "The Fame menu, full screen on mobile",
+      },
+      { type: "heading", text: "Rethinking the mini-games" },
+      {
+        type: "text",
+        text:
+          "Some mini-games relied on physical motion. Sweeping and cleaning worked by moving the controllers in VR, which has no equivalent on a phone. Rather than port it across, I designed a new timed mini-game for mobile to keep that moment of delight.",
       },
       { type: "heading", text: "Testing with players" },
       {
         type: "text",
         text:
-          "We held weekly half-hour playtest sessions throughout development. Before launch, Star City was also tested with its target audience - around 10 players aged 14-16 compared it with around five other top-performing games on the platform, and voted its environment the most visually appealing and the easiest to understand.",
+          "We held weekly half-hour playtest sessions throughout development. Before launch, Star City was also tested with its target audience. Around 10 players aged 14–16 compared it with around five other top-performing games on the platform, and voted its environment the most visually appealing and the easiest to understand.",
       },
       { type: "heading", text: "The outcome" },
       {
         type: "text",
         text:
-          "Star City is now live on mobile on Meta Horizon Worlds.",
+          "Star City is now live on mobile on Meta Horizon Worlds, with its menus, controls and mini-games redesigned for touch. In the test before launch, its target audience found it the easiest to understand of the games they compared.",
       },
       { type: "heading", text: "What I learned" },
       {
@@ -314,9 +345,9 @@ export const projects = [
     {
     slug: "koffeekickstart-net",
     title: "koffeekickstart.net",
-    projectType: "UX design and build",
+    projectType: "Web UX and build",
     year: "2026",
-    tools: ["Figma", "Wireframing", "React"],
+    tools: ["Figma", "React"],
     teaser:
       "An in-house onboarding platform I designed and built for Koffeecup, giving every new hire the same start.",
     intro:
@@ -338,37 +369,94 @@ export const projects = [
       {
         type: "text",
         text: [
-          "Too many new hires were leaving early, and onboarding had never been standardised - each department lead was trusted to run their own, so what a new starter learnt, and when, varied from team to team.",
-          "HR asked me to design and build an in-house platform to support new hires. It needed to bring onboarding into one place - introducing past products, setting out the logins and tech each person needed, and pointing people to their department's tutorials - while feeling branded and stylish enough to reflect the studio. Integration with Notion, HiBob and Google was a must, so the company could pull all of its information together.",
+          "Too many new hires were leaving early, and onboarding had never been standardised. Each department lead was trusted to run their own, so what a new starter learnt, and when, varied from team to team.",
+          "HR asked me to design and build one in-house platform that introduced past products, set out the logins and tech each person needed, and pointed people to their department's tutorials. It had to connect to Notion, HiBob and Google, and feel branded and stylish enough to reflect the studio.",
         ],
       },
-      { type: "heading", text: "Starting with the people it was for" },
-      {
-        type: "text",
-        text:
-          "Before designing anything, I ran a short survey with four recent hires, asking what they wished they'd had in their first weeks. With such a small sample, it served as a quick discovery step rather than conclusive research - given more time, I would have followed up with interviews in each department and country. Even so, three needs came up consistently:",
-      },
-      {
-        type: "list",
-        items: [
-          "A single onboarding checklist, so tasks could be tracked in one place rather than pieced together from emails and Slack messages.",
-          "A clear reading list from Notion, so new starters knew which of Koffeecup's hundreds of documents were relevant to them.",
-          "A way to get to know their teammates - who they would be working with, and who was nearby, in a company spread across three countries.",
-        ],
-      },
-      { type: "heading", text: "Each need became a page" },
+      { type: "heading", text: "Three needs, three pages" },
       {
         type: "text",
         text: [
-          "Building on the survey, I turned each need into its own page - Checklist, Documents and Team - alongside an HR page holding each new starter's personal details, role and office.",
-          "HR's brief only asked for an onboarding website with integration, so the structure, design and build were my own decisions. I wireframed the site in Figma before building it in React, connecting it to Notion, HiBob and Google so it drew on the systems the company already used. HR reviewed the platform as it came together.",
+          "Before designing anything, I surveyed four recent hires about what they wished they'd had in their first weeks. With such a small sample, it was a quick discovery step rather than conclusive research. Given more time, I would have followed up with interviews in each department and country.",
+          "Even so, three needs came up consistently, and I turned each one into its own page.",
         ],
+      },
+      {
+        type: "needs",
+        items: [
+          {
+            need: "One place to track tasks",
+            text: "Tasks had to be pieced together from emails and Slack messages.",
+            page: "Checklist",
+          },
+          {
+            need: "A clear reading list",
+            text: "Koffeecup had hundreds of Notion documents, and new starters needed to know which were relevant to them.",
+            page: "Documents",
+          },
+          {
+            need: "A way to get to know the team",
+            text: "Who they would be working with, and who was nearby, in a company spread across three countries.",
+            page: "Team",
+          },
+        ],
+      },
+      { type: "heading", text: "Designed in Figma, built in React" },
+      {
+        type: "text",
+        text:
+          "HR's brief only asked for an onboarding website with integration, so the structure, design and build were my own decisions. I wireframed the site in Figma before building it in React, and HR reviewed the platform as it came together.",
+      },
+      {
+        type: "gallery",
+        items: [
+          {
+            src: "work/koffeekickstart-net/home.webp",
+            alt: "The home page, headed \"Kickstarting your journey\", with a line-up of illustrated characters",
+            width: 2400,
+            height: 1535,
+            label: "Home page",
+          },
+          {
+            src: "work/koffeekickstart-net/mobile-checklist.webp",
+            alt: "The onboarding checklist on mobile, 17% complete, with hardware tasks to tick off",
+            width: 1002,
+            height: 2108,
+            label: "Checklist on mobile",
+          },
+        ],
+      },
+      { type: "heading", text: "Connected to the tools the studio already used" },
+      {
+        type: "text",
+        text:
+          "The platform drew on the systems the company already used, so its information came together in one place. Alongside the three core pages, an HR page holds each new starter's personal details, role and office.",
+      },
+      {
+        type: "flow",
+        from: { label: "Existing systems", items: [{ title: "Notion" }, { title: "HiBob" }, { title: "Google" }] },
+        product: { title: "koffeekickstart.net", text: "Checklist, Documents, Team and HR" },
+        to: {
+          label: "Who it helps",
+          items: [
+            { title: "New starters", text: "One path, whichever team they join" },
+            { title: "HR", text: "An email when someone completes onboarding" },
+          ],
+        },
+      },
+      {
+        type: "image",
+        src: "work/koffeekickstart-net/hr.webp",
+        alt: "The HR page, showing a new starter's personal details, role and office, with private fields covered",
+        width: 2400,
+        height: 1481,
+        caption: "The HR page, with private details covered",
       },
       { type: "heading", text: "The outcome" },
       {
         type: "text",
         text: [
-          "All three needs from the survey shipped as pages on the platform. As a result, every new starter followed the same onboarding path, and HR received an email whenever someone completed it - giving them visibility of every step along the way.",
+          "All three needs from the survey shipped as pages on the platform. As a result, every new starter followed the same onboarding path, and HR received an email whenever someone completed it, giving them visibility of every step along the way.",
           "When I presented the platform to my line manager, they described the integration as beyond expectation and said they were looking forward to using it.",
         ],
       },
@@ -382,10 +470,16 @@ export const projects = [
         type: "list",
         items: [
           "First-month turnover, compared with the rate before the platform existed.",
-          "Checklist completion rate - how many new starters finished every task.",
+          "Checklist completion rate: how many new starters finished every task.",
           "Time to complete onboarding, from first login to the final checklist item.",
           "A short survey at the end of each new starter's first month, repeating the discovery questions to see whether the original needs had been met.",
         ],
+      },
+      { type: "heading", text: "What I learned" },
+      {
+        type: "text",
+        text:
+          "A small amount of research can still give a project its shape. Four survey responses weren't enough to prove anything, but they turned an open brief into three clear needs, and those needs became the structure of the site.",
       },
     ],
     device: "koffee",
@@ -393,15 +487,15 @@ export const projects = [
   {
     slug: "hoomanz-game",
     title: "hoomanz.game",
-    projectType: "User experience",
+    projectType: "Web UX",
     year: "2025",
-    tools: ["Figma", "Wireframing", "User flows"],
+    tools: ["Figma"],
     linkLabel: "Visit live site",
     linkHref: "https://www.hoomanz.game/",
     teaser:
       "A launch redesign for Koffeecup's first in-house game, and a web app that took its Gamescom competition online.",
     intro:
-      "Hoomanz is Koffeecup's first in-house game - a short, cosy puzzle platformer about a small creature called Shoo. I redesigned hoomanz.game for launch and designed the web app that brought its Gamescom 2025 competition to players at home.",
+      "Hoomanz is Koffeecup's first in-house game: a short, cosy puzzle platformer about a small creature called Shoo. I redesigned hoomanz.game for launch and designed the web app that brought its Gamescom 2025 competition to players at home.",
     sections: [
       {
         type: "summary",
@@ -420,7 +514,7 @@ export const projects = [
       {
         type: "text",
         text: [
-          "In Hoomanz, players control Shoo, a small creature shooing away the hoomanz invading their planet. For the game's launch, I redesigned hoomanz.game alongside Koffeecup's Marketing Lead. They made the main calls on content - launch links, new information about the game including trailers, and space for community events - while I redesigned the site itself.",
+          "In Hoomanz, players control Shoo, a small creature shooing away the hoomanz invading their planet. For the game's launch, I redesigned hoomanz.game alongside Koffeecup's Marketing Lead. They made the main calls on content (launch links, new information about the game including trailers, and space for community events) while I redesigned the site itself.",
           "The previous site was difficult to navigate and wasn't responsive on mobile, so both became the starting point for the redesign.",
         ],
       },
@@ -436,14 +530,13 @@ export const projects = [
         alt: "Desktop wireframe of the redesigned hoomanz.game homepage, from the navigation header and launch links through the trailer, game features and team section",
         width: 1400,
         height: 7990,
-        caption: "Desktop homepage wireframe",
-        size: "small",
+        caption: "Desktop homepage wireframe, drawn with three storefronts. The launch site links to all six.",
         fullSrc: "work/hoomanz-game/wireframe-desktop-full.webp",
       },
       {
         type: "text",
         text:
-          "The site also leans into the game's personality, with micro-animations throughout and a live scare counter that tallies every time a player scares a hooman in-game - and it really does update.",
+          "The site also leans into the game's personality, with micro-animations throughout and a live scare counter that tallies every time a player scares a hooman in-game.",
       },
       { type: "heading", text: "Taking a Gamescom competition online" },
       {
@@ -500,7 +593,6 @@ export const projects = [
         width: 1400,
         height: 4238,
         caption: "Community page wireframe",
-        size: "small",
         fullSrc: "work/hoomanz-game/wireframe-community-full.webp",
       },
       { type: "heading", text: "The outcome" },
@@ -508,8 +600,14 @@ export const projects = [
         type: "text",
         text: [
           "The redesigned site went live for the game's launch, with clearer navigation, a layout that works on phones, and a way for players anywhere to enter the competition.",
-          "The competition received around 120 submissions, all through the web app. Around 30 came in during Gamescom itself - the other 90, three-quarters of the total, arrived after the event had ended, and all five designs on the final shortlist were among them.",
+          "The competition received around 120 submissions, all through the web app. Around 30 came in during Gamescom itself. The other 90, three-quarters of the total, arrived after the event had ended, and all five designs on the final shortlist were among them.",
         ],
+      },
+      { type: "heading", text: "What I learned" },
+      {
+        type: "text",
+        text:
+          "A competition doesn't have to end when the event does. Most entries, and every shortlisted design, came in after Gamescom had closed. Moving entry online kept the competition going well beyond the show floor.",
       },
     ],
     device: "hoomanz",

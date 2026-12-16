@@ -37,7 +37,7 @@ export const Projects = () => (
             <p className="mt-4 text-body text-text-2 max-w-[40ch]">{project.teaser}</p>
             <Link
               to={`/work/${project.slug}`}
-              className="group mt-6 inline-flex items-center gap-2 h-10 px-6 rounded-full bg-text-1 text-background text-small font-medium transition-colors hover:bg-text-2"
+              className="group mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-text-1 text-background text-small font-medium transition-colors hover:bg-text-2"
             >
               View case study <span className="nudge nudge-right">→</span>
             </Link>
