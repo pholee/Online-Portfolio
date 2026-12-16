@@ -1,17 +1,17 @@
-import { useScrollNav } from "../../hooks/useScrollNav";
 import { archiveProjects } from "../../data/projects";
 
 const sections = [
-  { id: "#work", label: "Featured" },
-  ...(archiveProjects.length ? [{ id: "#archive", label: "Archive" }] : []),
-  { id: "#about", label: "About" },
+  { id: "work", label: "Featured" },
+  ...(archiveProjects.length ? [{ id: "archive", label: "Archive" }] : []),
+  { id: "about", label: "About" },
 ];
 
-export const Home = () => {
-  const scrollTo = useScrollNav();
+// CSS scroll-behavior gives the glide and honours reduced motion.
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView();
 
+export const Home = () => {
   return (
-    <section id="home" className="pb-24 md:pb-32 lg:pb-40">
+    <section className="pb-24 md:pb-32 lg:pb-40">
       {/* Header */}
       <header className="animate-rise flex justify-end items-start pt-8 md:pt-10 lg:pt-14">
         <nav aria-label="Primary" className="grid justify-items-end text-small text-text-3">

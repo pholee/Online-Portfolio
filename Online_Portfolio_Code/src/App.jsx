@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate, useNavigationType } from "react-router";
-import { getHomeScroll, saveHomeScroll } from "./hooks/homeScroll";
+import { getHomeScroll, saveHomeScroll } from "./utils/homeScroll";
 import { Home } from "./components/content/Home";
 import { Projects } from "./components/content/Projects";
 import { Archive } from "./components/content/Archive";

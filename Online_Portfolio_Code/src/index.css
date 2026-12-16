@@ -54,13 +54,8 @@
   --text-display-l--line-height: 72px;
 }
 
-/* Device mockup materials — not Tailwind utilities, only read by devices.css */
 :root {
   color-scheme: light;
-  --alu-1: #E4E1DB;
-  --alu-2: #C9C5BD;
-  --alu-3: #A9A49B;
-  --bezel: #141317;
 }
 
 html {

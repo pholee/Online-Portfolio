@@ -1,3 +1,5 @@
+import { asset } from "../../utils/asset";
+
 const workExperience = [
   {
     title: "Junior UX Designer, Koffeecup",
@@ -24,7 +26,7 @@ const education = [
 const elsewhere = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/pholee" },
   { label: "Email", href: "mailto:pholee18@gmail.com" },
-  { label: "Resume", href: `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}Phoebe_Lee_Resume.pdf` },
+  { label: "Resume", href: asset("Phoebe_Lee_Resume.pdf") },
 ];
 
 const Column = ({ heading, listClassName = "gap-6", children }) => (

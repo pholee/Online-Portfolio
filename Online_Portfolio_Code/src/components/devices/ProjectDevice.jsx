@@ -1,7 +1,8 @@
+import { asset } from "../../utils/asset";
 import { Combo, Laptop, Pair, PhoneWithHeadset, Screenshot } from "./Device";
 import { AliaScreen, RedactedScreen } from "./Screens";
 
-// Keyed by each project's `device` field in data/projects.js. Screenshots live
+// Keyed by each project's `device` field in data/projects/. Screenshots live
 // in public/work/<slug>/; AliaLavery.com and Redacted have no screenshots yet,
 // so they show hand-built placeholder screens (Screens.jsx).
 const devices = {
@@ -73,7 +74,7 @@ export const ProjectThumb = ({ thumb }) => {
   if (thumbs[thumb]) return thumbs[thumb]();
   return (
     <img
-      src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${thumb}`}
+      src={asset(thumb)}
       alt=""
       width="800"
       height="800"

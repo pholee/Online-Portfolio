@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../../utils/asset";
 
-// Renders a case study's `sections` array (see data/projects.js for the
+// Renders a case study's `sections` array (see data/projects/index.js for the
 // block types). Each block is styled once here, so pages can take any shape
 // while spacing and type stay consistent.
 //
 // On desktop, headings sit in the left 4 columns and everything else starts
 // at column 6. Media comes in three widths only (see `widths`).
-
-// Files in public/ are served under the site's base path (/Online-Portfolio/).
-const asset = (path) => `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${path}`;
 
 const usePrefersReducedMotion = () => {
   const query = "(prefers-reduced-motion: reduce)";
@@ -300,17 +298,6 @@ const blocks = {
         </li>
       ))}
     </ul>
-  ),
-
-  quote: ({ text, attribution }) => (
-    <blockquote className={`${TEXT_COLUMN} max-w-[640px] border-l-2 border-text-1 pl-6`}>
-      <p className="text-title md:text-heading tracking-[-0.02em] text-balance">
-        “{text}”
-      </p>
-      {attribution && (
-        <footer className="mt-4 text-small text-text-3">{attribution}</footer>
-      )}
-    </blockquote>
   ),
 
   // What people needed, and the page each need became.

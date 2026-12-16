@@ -1,8 +1,8 @@
+import { asset } from "../../utils/asset";
+
 // Device mockups built from photographed frames (public/devices/*.webp). Each
 // frame image has its screen cut out; whatever is passed as `children` shows
 // through the hole. Coordinates are in the frame image's own pixels.
-
-const asset = (path) => `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${path}`;
 
 const FRAMES = {
   laptop: {
@@ -100,8 +100,6 @@ export const Combo = ({ laptop, phone }) => (
   </div>
 );
 
-// A landscape phone with a Meta Quest 3 headset overlapping its lower-right
-// corner — for projects that span VR and mobile.
 // Soft "floor" shadow, matching the one baked into the laptop frame. Rendered
 // behind the devices so it never darkens a screen.
 const FloorShadow = ({ className }) => (
@@ -111,6 +109,8 @@ const FloorShadow = ({ className }) => (
   />
 );
 
+// A landscape phone with a Meta Quest 3 headset overlapping its lower-right
+// corner — for projects that span VR and mobile.
 export const PhoneWithHeadset = ({ phone }) => (
   <div className="relative isolate pr-[16%] pb-[14%]">
     {/* under the phone, and under the headset */}
@@ -143,30 +143,24 @@ export const Pair = ({ first, second }) => (
 // A screenshot filling the screen. `fit`:
 //   "cover" (default) — fills the screen, trimming whatever overflows
 //   "top"             — full width, pinned to the top (for tall pages)
-//   "contain"         — the whole image, centred; `background` fills the rest
-//   "blur"            — the whole image, letterboxed over a blurred copy of itself
-export const Screenshot = ({ src, alt, fit = "cover", position = "center", background }) => {
-  const url = asset(src);
-  if (fit === "blur") {
-    return (
-      <div className="absolute inset-0">
-        <img src={url} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-110 blur-[6cqw] opacity-80" />
-        <img src={url} alt={alt} decoding="async" className="absolute inset-0 w-full h-full object-contain" />
-      </div>
-    );
-  }
-  return (
-    <div className="absolute inset-0" style={{ background }}>
-      <img
-        src={url}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className={`absolute inset-0 w-full ${
-          fit === "top" ? "h-auto" : fit === "contain" ? "h-full object-contain" : "h-full object-cover"
-        }`}
-        style={fit === "top" ? undefined : { objectPosition: position }}
-      />
-    </div>
-  );
+//   "contain"         — the whole image, centred
+// `position` picks which part stays in view when the image is trimmed.
+// `background` fills whatever the image leaves empty.
+const FITS = {
+  cover: "h-full object-cover",
+  top: "h-auto",
+  contain: "h-full object-contain",
 };
+
+export const Screenshot = ({ src, alt, fit = "cover", position = "center", background }) => (
+  <div className="absolute inset-0" style={{ background }}>
+    <img
+      src={asset(src)}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={`absolute inset-0 w-full ${FITS[fit]}`}
+      style={{ objectPosition: position }}
+    />
+  </div>
+);
